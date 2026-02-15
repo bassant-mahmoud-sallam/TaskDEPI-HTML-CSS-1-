@@ -1,0 +1,184 @@
+*******Question 1*********
+(1)
+:has() allow to select a parent element based on the presence of a specific child element inside it.
+example: 
+div:has(h1) {
+  padding:10px;
+}
+each div (parent) has h1 (child) , div has padding 10px
+
+
+(2)
+aspect-ratio  defines the width-to-height ratio of an element.
+example:
+div {
+  aspect-ratio: 20 / 10;
+}
+
+
+(3)
+1-use shorthand properties
+2-avoid overly complex selectors
+3-reduces  imports
+4-reduces  animations
+
+
+(4)
+CSS Custom Properties are  variables defined in CSS(global variables , local variables)
+example:
+:root {
+  --main-color: red; // global variable
+}
+
+div {
+  color: var(--main-color);
+}
+
+Advantages over Sass variables:
+1-work at runtime , Sass variables work at compile time
+2-support inheritance , Sass variables fixed values inside the final CSS file
+
+
+(5)
+first column = 50px 
+second column = 150px 
+thrid column = 300px
+
+
+(6)
+Critical Rendering Path it is the process the browser follows to convert HTML, CSS, and JavaScript into pixels on the screen.
+
+Parse HTML → DOM
+Parse CSS → CSSOM
+Create Render Tree , the browser builds a Render Tree by combining (DOM , CSSOM)
+Layout , the browser calculates the size and position of every element in the render tree
+Paint , the browser draws pixels to the screen
+
+(7)
+clamp() function make the font size responsive while keeping it within a controlled minimum and maximum range
+example:
+font-size: clamp(20px, 4vw, 32px);
+minimum font size 20px
+flexible size based on viewport width 4vw
+maximum font size 32px
+
+(8)
+Layout Thrashing happens when the browser repeatedly recalculates layout due to frequent DOM reads and writes, causing performance issues.
+
+
+(9)
+<input type= "text" list="choices">
+
+<datalist id="choices">
+    <option value="Choice 1">
+    <option value="Choice 2">
+    <option value="Choice 3">
+</datalist>
+
+
+(10)
+li:nth-child(3n + 2) {
+  
+}
+
+
+
+******Question 2*******
+(1)
+it displays different images depending on the screen width:
+1000px and above , image1.jpg
+750px and above , image2.jpg
+smaller than 750px , image3.jpg
+this is used for responsive images
+
+(2)
+margin-left: calc(5% + 5px); it sets the left margin to 5% of the container width plus 5 pixels
+
+(3) create table with one row , scope="row" means this <th> is the header for that row
+
+
+
+******Question 3*******
+(1)
+.parent {
+    display: flex;
+    gap: 20px;
+}
+/* example 1 */
+.parent {
+    flex-direction: row;
+}
+/* example 2 */
+.parent {
+    flex-direction: row-reverse;
+}
+/* example 3 */
+.parent {
+    flex-direction: column;
+}
+/* example 4 */
+.parent {
+    flex-direction: column-reverse;
+}
+
+
+(2)
+p3 
+p4
+
+
+
+
+******Question 4*******
+HTML
+<div class="photos">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">
+    <img src="/shuffle7.webp" alt="">      
+</div>
+
+(1)
+using flex box
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.photos img {
+  width: calc(25% - 10px);
+  border-radius: 15px;
+}
+
+(2)
+using grid box
+.photes {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 10px;
+}
+
+.photes img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+(3)
+without them
+.gallery {
+    text-align: center;
+}
+.gallery img {
+    width: 22%;
+    margin: 1%;
+    margin: 1%;
+    border-radius: 10px;
+}
+
+
+
